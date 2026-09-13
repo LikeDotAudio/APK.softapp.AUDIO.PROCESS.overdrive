@@ -1,0 +1,13 @@
+{
+  "id": "Drive",
+  "name": "Drive & Saturation",
+  "icon": "\ud83d\udd25",
+  "group": "Pipeline",
+  "subGroup": "01 \u00b7 Event",
+  "kind": "web",
+  "class": "execution",
+  "description": "EVENT: DRIVE & SATURATION \u2014 analog tape/tube overdrive processor (oaDrive), harmonic distortion, wave-shaping & warmth controls.",
+  "topic": "APK.audio/Gui/Display/Drive",
+  "autostart": false,
+  "app": "APK:Softapps/AUDIO.Drive/index.html"
+}
