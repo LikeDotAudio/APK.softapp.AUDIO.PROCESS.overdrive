@@ -1,13 +1,14 @@
 {
   "id": "Drive",
   "name": "Drive & Saturation",
-  "icon": "\ud83d\udd25",
+  "icon": "🔥",
   "group": "Pipeline",
-  "subGroup": "01 \u00b7 Event",
+  "subGroup": "01 · Event",
   "kind": "web",
   "class": "execution",
-  "description": "EVENT: DRIVE & SATURATION \u2014 analog tape/tube overdrive processor (oaDrive), harmonic distortion, wave-shaping & warmth controls.",
-  "topic": "APK.audio/Gui/Display/Drive",
+  "description": "EVENT: DRIVE & SATURATION — PLACEHOLDER: no interface or engine in this repo yet, and its page says so. The drive/saturation stage runs today inside AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/Drive/oaDrive.js).",
   "autostart": false,
-  "app": "APK:Softapps/AUDIO/AUDIO.PROCESS.overdrive/index.html"
+  "app": "APK:Softapps/AUDIO/AUDIO.PROCESS.overdrive/index.html",
+  "entry": "index.html",
+  "tech": "web"
 }
