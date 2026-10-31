@@ -4,11 +4,8 @@
   "icon": "🔥",
   "group": "Pipeline",
   "subGroup": "01 · Event",
-  "kind": "web",
-  "class": "execution",
-  "description": "EVENT: DRIVE & SATURATION — PLACEHOLDER: no interface or engine in this repo yet, and its page says so. The drive/saturation stage runs today inside AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/Drive/oaDrive.js).",
-  "autostart": false,
-  "app": "APK:Softapps/AUDIO/AUDIO.PROCESS.overdrive/index.html",
+  "route": "#/drive",
+  "description": "EVENT: DRIVE & SATURATION — a launcher entry for the desk window Tape & Tube Drive (route #/drive): the drive/saturation stage runs in AUDIO.Sampler (AUDIO.Sampler/libControl/Effects/Drive/oaDrive.js). This folder holds no engine and publishes nothing; opening the tile opens that window (launcher pointer, PLAN-3415.01 convention).",
   "entry": "index.html",
   "tech": "web"
 }

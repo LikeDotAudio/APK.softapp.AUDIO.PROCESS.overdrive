@@ -11,17 +11,21 @@ says which of them this repository keeps, where, and where it does not.
    bundle lists `AUDIO.Sampler/sources*.json`, held in order by `AUDIO.Sampler/test/manifests.test.mjs`.
 2. **A folder declares itself** (Soft Apps law 1). `display.json` beside `index.html` is the whole
    registration; no OS code changes to add or remove the entry. — `walk_project()` / `place_app()`
-   in `PODS/POD.THIN/WEB.OsApi/SRC/server.py`.
-3. **A placeholder claims nothing.** No script, no bus client, no port, no config — so it cannot
-   break the bus or the desktop. — `index.html`.
+   in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker).
+3. **A pointer claims nothing.** No script, no bus client, no port, no config — so it cannot
+   break the bus or the desktop; the tile opens the owner's window (`route` `#/drive`). — `index.html`, `display.json`.
+4. **Colours are tokens** (law 6). Tier-2 tokens only, from the one shared sheet. — `index.html`.
 
-## Broken here
+## Kept by design
 
-* **Law 1's identity is only half kept.** `display.json` declares `topic` `APK.audio/Gui/Display/Drive`, and no
-  code publishes on it; under `Softapps/` the key is not read at all.
-* **The manifest describes the Sampler's component, not this page.** `description` promises
-  "EVENT: DRIVE & SATURATION — analog tape/tube overdrive processor (oaDrive), harm…"; the page draws a header.
-* **Colours are tokens (law 6) does not hold.** `index.html` colours are inline hex (`#1e1e1e`,
-  `#ffffff`, `#333`, `#888`), and the stylesheet it links (`../../APK:FrontEnd/styles/apkos.css`) does not exist.
+* **A pointer, not a repo retired or a second home for the code.** The audit asked "move the code here or retire the tile".
+  Moving it would split one plugin contract (engine, presets, faceplate, tests) across two repos and two build
+  stamps; retiring would delete a submodule. The reversible choice is the OS launcher-pointer convention
+  (`route`, as CAPTURE.Document and HARDWARE.Bluetooth do): the tile stays where people look for it and opens the window that owns
+  the effect. One key in `display.json` undoes it.
+* **`Documentation/🛣Roadmap/ROADMAP.md` stays.** It is the wiki lane's index page and holds no plan — it says plans are
+  cards in the monorepo's `roadmap.htm`, which is the house rule.
+* **The palette is linked by an absolute portal path** (`/FrontEnd/shared/apk-palette.css`). The page is only ever served by
+  the portal or apk.audio, both of which serve that path; a `file://` view is unstyled.
 
 Measured against the code on 2026-10-30.

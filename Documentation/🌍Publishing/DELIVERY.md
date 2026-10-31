@@ -5,7 +5,7 @@ How it is built, tested and shipped, and where it lands.
 | Step | What happens | Automated? |
 |---|---|---|
 | Build | Nothing to build: `index.html` and `display.json` are served as they are. | n/a |
-| Test | None in this repository. The component's tests are in `AUDIO.Sampler/test/` (`npm test` there). | no |
+| Test | None in this repository (static page + manifest). The walker's reading of `display.json` can be checked with `walk_project()` from `PODS/POD.THIN/WEB.OsApi/SRC`; the component's tests are in `AUDIO.Sampler/test/` (`npm test` there). | no |
 | Commit / push | This is its own git repo (`origin` `https://github.com/LikeDotAudio/APK.softapp.AUDIO.PROCESS.overdrive.git`), registered as a submodule of APK.audio at `PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.overdrive`. `.apk.scripts/deploy_all.py` at the monorepo root pushes every submodule and bumps the pointers. | by hand (operator runs the script) |
 | Site | The monorepo's `.github/workflows/ci.yml` runs `PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/deploy.py` on every push to `main`: one FTPS session uploads the checkout, the whole `PODS/POD.THIN/Softapps` tree to `APK:Softapps/`. No build or test runs there. | yes, on push |
 | Bench image | `PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile` copies `PODS/POD.THIN/Softapps` into `/srv/www/Softapps` (nginx, aliased `/APK:Softapps`). `DATABASE.server.SQL` no longer carries a copy; its nginx proxies `/APK:Softapps/` to web-static (PLAN-3421.01). Rebuild with `up-stack.sh WEB.Frontend-Assets`. | no — an edit reaches a bench only when that image is rebuilt |
@@ -15,3 +15,14 @@ How it is built, tested and shipped, and where it lands.
 [wiki home](../README.md).
 
 **Not automated**: any test of this page; rebuilding the bench image; pushing the submodule.
+
+## Delivered from the 2026-10-30 audit
+
+- **Shared palette** — the inline Tier 1 / Tier 2 block in `index.html` is replaced by `<link rel="stylesheet" href="/FrontEnd/shared/apk-palette.css">` (WEB.Frontend-Assets W09; same token names and values, held to `contracts/tokens/brand.json` by its own test). The page keeps layout CSS only and reads tier-2 tokens; checked that every token it uses (`--surface --surface-raised --border --text --text-muted --accent`) is defined by the sheet.
+- **KNOWN_ISSUES refreshed** — the stale `apkos.css` 404, inline-hex and over-promising-description entries moved to a dated "Resolved" list; what is still true (the absolute palette path is unstyled from `file://`) is listed.
+- **Sampler linked by portal path, not sibling folder** — `index.html` links `/APK:Softapps/AUDIO/AUDIO.Sampler/index.html` (the path the OS catalogue's `Sampler` entry uses) instead of `../AUDIO.Sampler/`, and the tile itself goes by route `#/drive`.
+- **Launcher pointer instead of "move the code here or retire"** — `display.json` gains `"route": "#/drive"`, so the Launch Pad tile opens the desk window Tape & Tube Drive (OS dsp entry `Drive`, plugin `drive`, the Sampler's own faceplate on the Mixer sound page) (`OS.launchApp` → `OS.routeFindApp`). Kept by design (PRINCIPLES.md): the code stays in AUDIO.Sampler, the one plugin contract with its tests; no repo is retired; removing one key reverts it. Part of the OS Launch Pad (menu group Pipeline / 01 · Event); takes effect when the OsApi rewalks. Verified by running the OsApi walker (`walk_project()`) on the folder: an `app` node, entry `index.html`, route `#/drive`, stage 01, no `app` override.
+- **README / ARCHITECTURE refreshed** — no longer describe "a header and an empty `#app-viewport`", `apkos.css` or a `topic`; they describe the pointer, the route, the page's notice and the walker's reading of `display.json`.
+- **Inert manifest keys dropped** — `kind`, `class`, `autostart` and `app` removed from `display.json` (the first three are not read under `Softapps/`; `app` only restated the page as a portal path, which the route now supersedes).
+
+Tested: OsApi `walk_project()` on this folder (route carried, entry found, stage 01); `apk-palette.css` present and its test passing in WEB.Frontend-Assets (`node SRC/FrontEnd/shared/apk-palette.test.js`); AUDIO.Sampler `npm test` green (the effect's own tests).

@@ -1,7 +1,7 @@
 # AUDIO.PROCESS.overdrive
 
-> 🎵 **Drive & Saturation** — Distortion — a drive pedal on every channel (overdrive, tube, fuzz, octave rectifier). This repo is a **placeholder page**: it registers the app in
-> the APK.audio menu and draws an empty viewport. The working code lives once, in `AUDIO.Sampler`.
+> 🎵 **Drive & Saturation** — Distortion — a drive pedal on every channel (overdrive, tube, fuzz, octave rectifier). This repo is a **launcher pointer**: its tile in the
+> APK.audio menu opens the desk window that owns the effect (`display.json` `route`). The working code lives once, in `AUDIO.Sampler`.
 
 ---
 
@@ -16,9 +16,9 @@
 This repository is a standalone git repo, registered as a submodule of the APK.audio monorepo at
 `PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.overdrive`. It holds three things:
 
-* `index.html` — `Drive.Like.Audio — Drive & Saturation`: a header and an empty `#app-viewport`. No script, no network, no MQTT.
-* `display.json` — how the app files itself in the menu (`id` `Drive`, group `Pipeline`,
-  subGroup `01 · Event`).
+* `index.html` — the page a browser lands on when it opens this folder directly: a notice naming where the effect runs, and a link to the Sampler by its portal path. Palette from `/FrontEnd/shared/apk-palette.css`; no script, no network, no MQTT.
+* `display.json` — how the tile files itself in the menu (`id` `Drive`, group `Pipeline`,
+  subGroup `01 · Event`) and where it points: `\"route\": \"#/drive\"`.
 * `Documentation/` — these notes.
 
 There is nothing to build, no config file, no port and no test suite in this repo.
@@ -28,7 +28,7 @@ There is nothing to build, no config file, no port and no test suite in this rep
 ## 🚀 Usage & Integration
 * **Web Portal Entry**: `/repo/PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.overdrive/index.html` — the URL the OsApi's
   project walker gives it in `OS/system/project-apps.json`, under the name *Drive & Saturation*.
-* **Run it**: open `index.html` in a browser, or through the portal entry above. It draws the header only.
+* **Run it**: click the tile on the Launch Pad — it opens Tape & Tube Drive (`#/drive`), not this page. Opening `index.html` directly shows the pointer notice.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.AUDIO.PROCESS.overdrive.git`
 
 ## 📦 Where the code is
@@ -45,7 +45,7 @@ from `AUDIO.Sampler/`. Checked 2026-10-30:
 
 * `test/plugins.test.mjs` "Drive" section (file: 61 cases, 61 pass)
 
-The first commit here carried copies of these files under `src/`; the commit "chore: commit pending pod-root restructure work" deleted them, and nothing in this repo loads the Sampler's files either — the page is a placeholder.
+The first commit here carried copies of these files under `src/`; the commit "chore: commit pending pod-root restructure work" deleted them, and nothing in this repo loads the Sampler's files either — the tile is a launcher pointer.
 
 ---
 
@@ -57,15 +57,15 @@ What this repo actually does, and where:
    `AUDIO.Sampler/libControl/Effects/Drive/`. A copy that nothing loads drifts and then reads as live to a grep —
    the reason given by PLAN-3324.01 when the copies here were deleted.
 2. **A folder declares itself.** `display.json` sits beside `index.html`, and that is the whole
-   registration: `WEB.OsApi/SRC/server.py` (`walk_project()` → `place_app()`) finds `index.html`,
+   registration: `WEB.OsApi/SRC/` (the project walker) (`walk_project()` → `place_app()`) finds `index.html`,
    takes `name`, `icon` and `description` from the manifest, and files the stage from `subGroup`.
    No code in the OS changes to add or remove this app.
-3. **A placeholder says it is a placeholder.** The page draws a title and an empty viewport and
-   claims nothing on the bus — no topic is published, no port is opened (`index.html`).
+3. **A pointer opens what it points at.** The tile's `route` (`#/drive`) sends the Launch Pad to the window that owns the
+   effect (`OS/Window Manager/launch-app`); the page only says so, and claims nothing on the bus — no topic, no port (`index.html`).
 4. **The back end measures once; a panel reads a frame.** The component this stub points at is a plugin under the Sampler's plugin contract: the DSP writes its meters into one `Float32Array` allocated at startup, and a front panel reads slots out of it and never names an audio node. Where: `AUDIO.Sampler/libControl/Effects/PluginHost/oaPlugin.js` (the frame) and `useOaPlugin.js` (the four hooks a panel is allowed). This is a property of the Sampler's code, not of anything in this repo.
 
 Where the doctrine in `Documentation/🏛Philosophy/Soft Apps/` says otherwise, the code above is what
-runs; the differences are listed in `Documentation/🔍Audits/KNOWN_ISSUES.md`.
+runs; anything still open is listed in `Documentation/🔍Audits/KNOWN_ISSUES.md`.
 
 ## 📚 Documentation
 The wiki: [`Documentation/README.md`](Documentation/README.md) — principles, architecture, delivery, audits.
