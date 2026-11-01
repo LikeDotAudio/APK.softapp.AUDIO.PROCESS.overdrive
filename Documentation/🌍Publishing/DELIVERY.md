@@ -26,3 +26,6 @@ How it is built, tested and shipped, and where it lands.
 - **Inert manifest keys dropped** — `kind`, `class`, `autostart` and `app` removed from `display.json` (the first three are not read under `Softapps/`; `app` only restated the page as a portal path, which the route now supersedes).
 
 Tested: OsApi `walk_project()` on this folder (route carried, entry found, stage 01); `apk-palette.css` present and its test passing in WEB.Frontend-Assets (`node SRC/FrontEnd/shared/apk-palette.test.js`); AUDIO.Sampler `npm test` green (the effect's own tests).
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
