@@ -36,5 +36,41 @@
       </div>
     </main>
   </div>
+  <!-- The SDK: the ? help (F1) says what this pointer is and where the real controls are. -->
+  <script src="./vendor/apk-contracts/apk-contracts.global.js"></script>
+  <script src="./vendor/apk-softapp/apk-softapp.js"></script>
+  <script>
+    if (window.APKSoftapp) window.APKSoftapp.describe({
+      "name": "Drive.Like.Audio — Drive & Saturation",
+      "does": "A launcher pointer: no interface or engine here. Tape & Tube Drive runs inside the Sampler (the drive plugin, libControl/Effects/Drive/oaDrive.js).",
+      "inputs": [
+        {
+          "name": "Audio",
+          "from": "each Sampler channel strip (in the Sampler, not this page)",
+          "kind": "audio"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Audio",
+          "to": "back into the Sampler mix (in the Sampler, not this page)",
+          "kind": "audio"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Open the Sampler",
+          "how": "the link on this page; from the Launch Pad the tile opens the desk window Tape & Tube Drive (route #/drive)"
+        },
+        {
+          "name": "Tape & Tube Drive faceplate",
+          "how": "Mode Overdrive / Tube / Fuzz; Drive, Starve, Octave, Tone, Level, Mix"
+        }
+      ],
+      "problems": [
+        "http_not_found"
+      ]
+    });
+  </script>
 </body>
 </html>
