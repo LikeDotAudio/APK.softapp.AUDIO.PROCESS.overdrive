@@ -27,5 +27,14 @@ How it is built, tested and shipped, and where it lands.
 
 Tested: OsApi `walk_project()` on this folder (route carried, entry found, stage 01); `apk-palette.css` present and its test passing in WEB.Frontend-Assets (`node SRC/FrontEnd/shared/apk-palette.test.js`); AUDIO.Sampler `npm test` green (the effect's own tests).
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`5302e11`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`415caf5`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`abd2a29`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`f0913d5`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
