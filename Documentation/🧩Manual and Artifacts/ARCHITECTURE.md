@@ -19,8 +19,9 @@ How to use this entry, and how it works inside.
 
 | File | What it is | Read by |
 |---|---|---|
-| `index.html` | Static HTML: header, a pointer notice, a link to the Sampler. No `<script>`. Palette: `<link href="/FrontEnd/shared/apk-palette.css">` (WEB.Frontend-Assets); the page keeps only layout CSS and reads tier-2 tokens | the browser |
-| `display.json` | `id` `Drive`, `name`, `icon`, `group` `Pipeline`, `subGroup` `01 · Event`, `route` `#/drive`, `description`, `entry` `index.html`, `tech` `web` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker) |
+| `index.html` | Static HTML: header, a pointer notice, a link to the Sampler. Loads `vendor/apk-contracts` and `vendor/apk-softapp`, then calls `APKSoftapp.describe()` for the `?` help. Palette: `<link href="/FrontEnd/shared/apk-palette.css">` (WEB.Frontend-Assets); the page keeps only layout CSS and reads tier-2 tokens | the browser |
+| `display.json` | `id` `Drive`, `name`, `icon`, `group` `Pipeline`, `subGroup` `01 · Event`, `route` `#/drive`, `description`, `entry` `index.html`, `tech` `web` | `walk_project()` → `place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py` |
+| `vendor/apk-contracts/`, `vendor/apk-softapp/` | Generated copies of the shared web client | `index.html` |
 | `Documentation/` | This wiki | — |
 
 `place_app()` reads `name`, `icon`, `description`, `stage` (falling back to the leading digits of
@@ -38,7 +39,7 @@ result to `PODS/POD.THIN/OS/system/project-apps.json`. Nothing here publishes or
 | `oaDrive.js` | `dist/app.js`, `dist/fx.js` |
 | `oaDrivePresets.js` | `dist/app.js`, `dist/fx.js` |
 
-**The tile opens it.** `display.json` says `"route": "#/drive"`; the OsApi walker carries that onto the menu node (`place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker)), and `OS.launchApp` (`OS/Window Manager/launch-app`) resolves the slug through the router's catalogue (`OS.routeFindApp`) and opens the desk window **Tape & Tube Drive** (OS catalogue entry `{ id: 'Drive', kind: 'dsp', plugin: 'drive' }` in `OS/Launch Pad/app-database/build-app-database.js`), which draws the Sampler's own faceplate on the Mixer's sound page (`OS/Mixer/index.html?fx=drive`, loading `AUDIO.Sampler/dist/fx.js` + `dist/gui.js`). So the code that runs on the desktop is the Sampler's, and this repository holds none of it.
+**The tile opens it.** `display.json` says `"route": "#/drive"`; the OsApi walker carries that onto the menu node (`place_app()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`), and `OS.launchApp` (`OS/Window Manager/launch-app`) resolves the slug through the router's catalogue (`OS.routeFindApp`) and opens the desk window **Drive & Saturation** (named by `OS/Drive & Saturation/display.json`; `OS/Launch Pad/app-database/build-app-database.js` holds a fallback entry `{ id: 'Drive', kind: 'dsp', plugin: 'drive' }` that the display replaces), which draws the Sampler's own faceplate on the Mixer's sound page (`OS/Mixer/index.html?fx=drive`, loading `AUDIO.Sampler/dist/fx.js` + `dist/gui.js`). So the code that runs on the desktop is the Sampler's, and this repository holds none of it.
 
 ## History that explains the shape
 

@@ -7,13 +7,13 @@ says which of them this repository keeps, where, and where it does not.
 ## Kept
 
 1. **One source, no copies.** The component exists once, in `AUDIO.Sampler/libControl/Effects/Drive/`; this repository
-   carries no second copy and `index.html` loads nothing. — `index.html` (no `<script>`), and the
+   carries no second copy. `index.html` loads only the shared help client. — `index.html`, and the
    bundle lists `AUDIO.Sampler/sources*.json`, held in order by `AUDIO.Sampler/test/manifests.test.mjs`.
 2. **A folder declares itself** (Soft Apps law 1). `display.json` beside `index.html` is the whole
    registration; no OS code changes to add or remove the entry. — `walk_project()` / `place_app()`
-   in `PODS/POD.THIN/WEB.OsApi/SRC/` (the project walker).
-3. **A pointer claims nothing.** No script, no bus client, no port, no config — so it cannot
-   break the bus or the desktop; the tile opens the owner's window (`route` `#/drive`). — `index.html`, `display.json`.
+   in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`.
+3. **A pointer claims nothing.** No bus client, no port, no config. The only script draws the `?` help
+   (`APKSoftapp.describe`), so the page cannot break the bus or the desktop. The tile opens the owner's window (`route` `#/drive`). — `index.html`, `display.json`.
 4. **Colours are tokens** (law 6). Tier-2 tokens only, from the one shared sheet. — `index.html`.
 
 ## Kept by design
@@ -28,4 +28,4 @@ says which of them this repository keeps, where, and where it does not.
 * **The palette is linked by an absolute portal path** (`/FrontEnd/shared/apk-palette.css`). The page is only ever served by
   the portal or apk.audio, both of which serve that path; a `file://` view is unstyled.
 
-Measured against the code on 2026-10-30.
+Measured against the code on 2026-12-24.

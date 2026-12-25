@@ -3,6 +3,8 @@
 > 🎵 **Drive & Saturation** — Distortion — a drive pedal on every channel (overdrive, tube, fuzz, octave rectifier). This repo is a **launcher pointer**: its tile in the
 > APK.audio menu opens the desk window that owns the effect (`display.json` `route`). The working code lives once, in `AUDIO.Sampler`.
 
+**Documents**: [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
+
 ---
 
 ## 🧩 Architectural Role
@@ -14,9 +16,9 @@
 
 ## ⚙️ Repository Overview
 This repository is a standalone git repo, registered as a submodule of the APK.audio monorepo at
-`PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.overdrive`. It holds three things:
+`PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.overdrive`. It holds these things:
 
-* `index.html` — the page a browser lands on when it opens this folder directly: a notice naming where the effect runs, and a link to the Sampler by its portal path. Palette from `/FrontEnd/shared/apk-palette.css`; no script, no network, no MQTT.
+* `index.html` — the page a browser lands on when it opens this folder directly: a notice naming where the effect runs, and a link to the Sampler by its portal path. Palette from `/FrontEnd/shared/apk-palette.css`. Its only scripts are the shared help client (`vendor/`); no MQTT.
 * `display.json` — how the tile files itself in the menu (`id` `Drive`, group `Pipeline`,
   subGroup `01 · Event`) and where it points: `\"route\": \"#/drive\"`.
 * `Documentation/` — these notes.
@@ -28,7 +30,7 @@ There is nothing to build, no config file, no port and no test suite in this rep
 ## 🚀 Usage & Integration
 * **Web Portal Entry**: `/repo/PODS/POD.THIN/Softapps/AUDIO/AUDIO.PROCESS.overdrive/index.html` — the URL the OsApi's
   project walker gives it in `OS/system/project-apps.json`, under the name *Drive & Saturation*.
-* **Run it**: click the tile on the Launch Pad — it opens Tape & Tube Drive (`#/drive`), not this page. Opening `index.html` directly shows the pointer notice.
+* **Run it**: click the tile on the Launch Pad — it opens Drive & Saturation (`#/drive`), not this page. Opening `index.html` directly shows the pointer notice.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.AUDIO.PROCESS.overdrive.git`
 
 ## 📦 Where the code is
