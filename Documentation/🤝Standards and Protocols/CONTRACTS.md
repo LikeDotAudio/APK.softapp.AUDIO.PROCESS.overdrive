@@ -36,3 +36,13 @@ The page loads `vendor/apk-contracts/` and `vendor/apk-softapp/` (`index.html:40
 | Desktop display (`kind` `dsp`, `plugin` `drive`) | `PODS/POD.THIN/OS/Drive & Saturation/display.json` |
 
 This repository has no topics, ports, environment variables or command line arguments.
+
+## Other contracts
+| Contract | Kept at |
+|---|---|
+| `display.json` `icon` (the tile) and `description` (the tile text) | `display.json:4`, `display.json:8` |
+| `describe()` is called only when `window.APKSoftapp` exists, with `name`, `does`, `inputs` (`name`, `from`, `kind`), `outputs` (`name`, `to`, `kind`), `controls` (`name`, `how`), `problems` | `index.html:43` |
+| Load order: `vendor/apk-contracts/apk-contracts.global.js`, then `vendor/apk-softapp/apk-softapp.js` | `index.html:40` |
+
+## Audit coverage
+Line-by-line audit of 2026-12-24. Read: `index.html`, `display.json` (the six `AUDIO.PROCESS.*` pages were compared line by line with one another). Not read: `vendor/` (generated copies), `README.md`, the screenshots. The AUDIO.Sampler and OS line references were checked at those lines only.
